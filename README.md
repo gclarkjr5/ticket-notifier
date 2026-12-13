@@ -1,13 +1,10 @@
 # ticket-notifier
 
 Get an instant phone alert, with the buy link, when Celebratix emails a resale ticket for
-SPIELRAUM WEEKENDER OCT. You tap the notification and complete the purchase yourself.
+KI/KI, MARY LAKE or SPFDJ. You tap the notification and complete the purchase yourself.
 
-> **Status: retired.** This was a temporary project for one event. It ran end to end on the
-> real Celebratix emails and the GCP project (`ticket-notifier-511415`) has since been deleted,
-> so nothing is deployed any more. The repo is kept as a reference. To run it again, follow
-> "One-time setup" with a new GCP project (change the project id in `infra/variables.tf`,
-> `infra/versions.tf` and the `justfile`), and see "Teardown" to shut it down again.
+> **Status: active again** for a new event (earlier run: SPIELRAUM WEEKENDER OCT, old project deleted).
+> GCP project `ticket-notifier-4f906f`; the subject filter is a `|`-separated list in `infra/variables.tf`.
 
 ```
 Gmail ─watch→ Pub/Sub ─push (OIDC)→ Cloud Run: ticket-alert (Rust) ─→ Pushover ─→ phone
@@ -22,11 +19,11 @@ Gmail ─watch→ Pub/Sub ─push (OIDC)→ Cloud Run: ticket-alert (Rust) ─�
 | `.github/workflows/` | CI (`ci.yml`) and plan/deploy (`infra.yml`) |
 | `justfile` | every action, used by you and by CI; run `just` to list them (needs [just](https://just.systems)) |
 
-GCP project (deleted): `ticket-notifier-511415`. Region: `europe-west4`.
+GCP project: `ticket-notifier-4f906f`. Region: `europe-west4`.
 
 ## One-time setup (from your laptop)
 1. `gcloud auth login && gcloud auth application-default login`; install OpenTofu, just, and optionally `gh`.
-2. **Gmail OAuth** (Google Cloud console only, one time). The app stays in *Testing* mode (no publishing, branding or domain needed), which means Google expires the refresh token after **7 days**; see "Token rotation" below. First `gcloud services enable gmail.googleapis.com --project ticket-notifier-511415`, then in the console:
+2. **Gmail OAuth** (Google Cloud console only, one time). The app stays in *Testing* mode (no publishing, branding or domain needed), which means Google expires the refresh token after **7 days**; see "Token rotation" below. First `gcloud services enable gmail.googleapis.com --project ticket-notifier-4f906f`, then in the console:
    1. **Google Auth Platform → Get started**: app name `ticket-notifier`, your email as support and contact email, Audience **External**, accept the policy, Create.
    2. **Data Access → Add or remove scopes**: add `https://www.googleapis.com/auth/gmail.modify` (paste it under "Manually add scopes" if it isn't listed), Update, Save.
    3. **Audience → Test users → Add users**: add your own Gmail address. Leave the app in Testing.
@@ -105,7 +102,7 @@ If you forget, the service sends an emergency Pushover alert "Gmail auth FAILED"
 
 ## Test the alert
 Temporarily `just deploy -var 'sender=<your full gmail address>'`, mail yourself a message
-whose subject contains `SPIELRAUM WEEKENDER OCT` and whose body has a
+whose subject contains one of `KI/KI`, `MARY LAKE` or `SPFDJ` and whose body has a
 `https://shop.celebratix.io/resale/...` link, and confirm the phone buzzes within seconds. Run
 a plain `just deploy` afterwards to set the sender back.
 
@@ -130,7 +127,7 @@ looks at mail from the last day (`newer_than:1d`).
 3. Revoke the app at myaccount.google.com/permissions, and delete the Pushover app and group.
 
 ## Notes
-- OAuth secrets and the Pushover keys live in OpenTofu state (GCS bucket `ticket-notifier-511415-tfstate`, versioned, private) and in GitHub secrets.
+- OAuth secrets and the Pushover keys live in OpenTofu state (GCS bucket `ticket-notifier-4f906f-tfstate`, versioned, private) and in GitHub secrets.
 - The deployer service account holds admin roles on the services used here (see `infra/github.tf`). PR plans from forks get no cloud access; keep the repo private or restrict who can open PRs.
 - If a Celebratix button is a tracking redirect on another domain, you'll get a "no link matched" alert; adjust `link_pattern`.
 - The first apply can fail on the Pub/Sub token-creator binding if Google hasn't created the Pub/Sub service agent yet; rerun `just deploy`.
