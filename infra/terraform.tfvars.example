@@ -1,4 +1,4 @@
-project_id        = "ticket-notifier-511415"
+project_id        = "ticket-notifier-4f906f"
 region            = "europe-west4"
 github_repository = "OWNER/REPO"
 
@@ -9,5 +9,5 @@ google_client_id     = "xxxxxxxx.apps.googleusercontent.com"
 google_client_secret = "GOCSPX-..."
 google_refresh_token = "1//..."
 
-# Optional overrides (defaults already target Celebratix / SPIELRAUM WEEKENDER OCT)
-# subject = "SPIELRAUM WEEKENDER OCT"
+# Optional overrides (defaults already target Celebratix / KI/KI|MARY LAKE|SPFDJ)
+# subject = "KI/KI|MARY LAKE|SPFDJ"

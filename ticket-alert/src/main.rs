@@ -43,6 +43,22 @@ struct Inner {
     last_auth_alert: Option<Instant>,
 }
 
+/// Build a Gmail subject filter from `|`-separated phrases: `subject:("A" OR "B")`.
+/// Returns None when no phrase is left after trimming.
+fn subject_clause(spec: &str) -> Option<String> {
+    let phrases: Vec<String> = spec
+        .split('|')
+        .map(|p| p.replace('"', "").trim().to_string())
+        .filter(|p| !p.is_empty())
+        .map(|p| format!("\"{p}\""))
+        .collect();
+    if phrases.is_empty() {
+        None
+    } else {
+        Some(format!("subject:({})", phrases.join(" OR ")))
+    }
+}
+
 fn env(k: &str) -> Result<String> {
     std::env::var(k).with_context(|| format!("missing env var {k}"))
 }
@@ -200,7 +216,10 @@ impl State {
             self.cfg.sender, DONE_LABEL
         );
         if let Some(subj) = &self.cfg.subject {
-            q.push_str(&format!(" subject:\"{}\"", subj.replace('"', "")));
+            if let Some(clause) = subject_clause(subj) {
+                q.push(' ');
+                q.push_str(&clause);
+            }
         }
         let list = self
             .get(
@@ -330,4 +349,30 @@ async fn main() -> Result<()> {
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}")).await?;
     axum::serve(listener, app).await?;
     Ok(())
+}
+
+#[cfg(test)]
+mod subject_tests {
+    use super::subject_clause;
+
+    #[test]
+    fn single_phrase() {
+        assert_eq!(
+            subject_clause("SPFDJ").as_deref(),
+            Some("subject:(\"SPFDJ\")")
+        );
+    }
+
+    #[test]
+    fn multiple_phrases_become_or() {
+        assert_eq!(
+            subject_clause("KI/KI | MARY LAKE|SPFDJ").as_deref(),
+            Some("subject:(\"KI/KI\" OR \"MARY LAKE\" OR \"SPFDJ\")")
+        );
+    }
+
+    #[test]
+    fn empty_is_none() {
+        assert_eq!(subject_clause(" | "), None);
+    }
 }

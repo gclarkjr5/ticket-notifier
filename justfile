@@ -3,7 +3,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Override from the environment, e.g. `REGION=europe-west1 just image` (CI sets TAG to the commit SHA)
-project := env("PROJECT", "ticket-notifier-511415")
+project := env("PROJECT", "ticket-notifier-4f906f")
 region  := env("REGION", "europe-west4")
 tag     := env("TAG", `git rev-parse --short HEAD 2>/dev/null || date +%s`)
 image   := region + "-docker.pkg.dev/" + project + "/ticket-alert/ticket-alert:" + tag

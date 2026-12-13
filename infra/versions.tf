@@ -11,7 +11,7 @@ terraform {
   # Remote state so CI and your laptop share it. The bucket is created by `just bootstrap`
   # (backend config can't use variables, hence the literal name).
   backend "gcs" {
-    bucket = "ticket-notifier-511415-tfstate"
+    bucket = "ticket-notifier-4f906f-tfstate"
     prefix = "ticket-notifier"
   }
 }

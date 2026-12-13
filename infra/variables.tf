@@ -1,7 +1,7 @@
 variable "project_id" {
   description = "GCP project ID"
   type        = string
-  default     = "ticket-notifier-511415"
+  default     = "ticket-notifier-4f906f"
 }
 
 variable "github_repository" {
@@ -28,9 +28,9 @@ variable "sender" {
 }
 
 variable "subject" {
-  description = "Gmail subject: phrase filter (empty disables)"
+  description = "Gmail subject: phrases separated by | (any one matches; empty disables)"
   type        = string
-  default     = "SPIELRAUM WEEKENDER OCT"
+  default     = "KI/KI|MARY LAKE|SPFDJ"
 }
 
 variable "link_pattern" {

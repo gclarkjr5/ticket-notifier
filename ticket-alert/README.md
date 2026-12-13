@@ -15,7 +15,7 @@ Endpoints: `POST /` (Pub/Sub push), `POST /renew` (re-register the Gmail watch),
 |---|---|
 | GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GOOGLE_REFRESH_TOKEN | OAuth, scope `gmail.modify` |
 | SENDER | Gmail `from:` value; display name or address (`Celebratix`) |
-| SUBJECT | optional Gmail `subject:` phrase (`SPIELRAUM WEEKENDER OCT`) |
+| SUBJECT | optional Gmail `subject:` phrases separated by `|`, any one matches (`KI/KI|MARY LAKE|SPFDJ`) |
 | LINK_PATTERN | regex the link must match |
 | PUSHOVER_USER_KEY / PUSHOVER_APP_TOKEN | Pushover credentials (secrets) |
 | PUBSUB_TOPIC | `projects/<p>/topics/gmail-push`, used by `/renew` |
