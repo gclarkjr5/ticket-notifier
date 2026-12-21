@@ -1,7 +1,7 @@
 # ticket-notifier
 
 Get an instant phone alert, with the buy link, when Celebratix emails a resale ticket for
-KI/KI, MARY LAKE or SPFDJ. You tap the notification and complete the purchase yourself.
+ONWARD or 48H. You tap the notification and complete the purchase yourself.
 
 > **Status: active again** for a new event (earlier run: SPIELRAUM WEEKENDER OCT, old project deleted).
 > GCP project `ticket-notifier-4f906f`; the subject filter is a `|`-separated list in `infra/variables.tf`.
@@ -102,7 +102,7 @@ If you forget, the service sends an emergency Pushover alert "Gmail auth FAILED"
 
 ## Test the alert
 Temporarily `just deploy -var 'sender=<your full gmail address>'`, mail yourself a message
-whose subject contains one of `KI/KI`, `MARY LAKE` or `SPFDJ` and whose body has a
+whose subject contains one of `ONWARD` or `48H` and whose body has a
 `https://shop.celebratix.io/resale/...` link, and confirm the phone buzzes within seconds. Run
 a plain `just deploy` afterwards to set the sender back.
 
