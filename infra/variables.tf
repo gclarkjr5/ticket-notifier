@@ -30,7 +30,7 @@ variable "sender" {
 variable "subject" {
   description = "Gmail subject: phrases separated by | (any one matches; empty disables)"
   type        = string
-  default     = "KI/KI|MARY LAKE|SPFDJ"
+  default     = "ONWARD|48H"
 }
 
 variable "link_pattern" {
